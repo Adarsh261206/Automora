@@ -1,68 +1,58 @@
-# Automora - Digital Intelligence Agency
+# Automora Tech Solutions
 
-Modern, high-performance portfolio website for Automora Tech - showcasing web design, AI automation, and digital solutions.
+A responsive, single-page portfolio site for Automora Tech Solutions, built with plain HTML, CSS, and JavaScript. The site has no package manager or build step, so the repository can be deployed directly to a static web host.
 
-## 🚀 Features
+## Project structure
 
-- **Single Page Application** - Smooth page transitions with custom routing
-- **Responsive Design** - Optimized for all devices
-- **Project Showcase** - Interactive portfolio cards with live project links
-- **Team Section** - Meet the founders
-- **Service Offerings** - Comprehensive service accordion
-- **Contact Integration** - Direct WhatsApp & email links
-
-## 📂 Project Structure
-
-```
-├── automora_v3.html    # Main website file
-├── images/             # Project screenshots & team photos
-│   ├── dcards.png
-│   ├── trupti.png
-│   ├── zealous.png
-│   ├── aastha.png
-│   ├── spfinsure.png
-│   ├── sadguru.png
-│   ├── Adarsh.png
-│   └── Saurav.jpeg
+```text
+.
+├── index.html                 # Website entry point
+├── assets/
+│   ├── css/site.css           # Site styles
+│   └── js/
+│       ├── site.js            # Site interactions and page behavior
+│       ├── service-catalog.js # Main services and subservice page content
+│       └── content-catalog.js # Project and blog records
+├── images/                    # Logos, portfolio images, and team photos
+├── google1b644be7599273f.html # Google Search Console verification
+├── robots.txt                 # Crawler rules and sitemap location
+├── sitemap.xml                # Search engine sitemap
+├── vercel.json                # Clean route rewrites
 └── README.md
 ```
 
-## 🌐 Live Projects Featured
+Keep `index.html` at the repository root for static hosts that publish the project root. Keep the verification file, `robots.txt`, and `sitemap.xml` at the root so their current public URLs continue to work. Add future styles and browser behavior to `assets/css/` and `assets/js/`; keep images and other static media under `images/` or a dedicated `assets/` subfolder.
 
-1. [Digital Cards Academy](https://dcards.academy.gptechglobal.com/)
-2. [Trupti Enterprises](https://www.truptienterprises.org/)
-3. [Zealous Remedies](https://zealousremedies.vercel.app/)
-4. [Aastha Yoga](https://aastha-yoga.vercel.app/)
-5. [SPF Insure](https://spfinsure.com/)
-6. [Shree Sadguru Dental](https://shreesadgurudental.com/)
+## Local preview
 
-## 🛠️ Tech Stack
+Open `index.html` in a browser, or serve the repository root with any static file server. For example, with Python installed:
 
-- Pure HTML5, CSS3, JavaScript
-- Custom animations & transitions
-- Responsive grid layouts
-- No external dependencies
+```sh
+python -m http.server 8000
+```
 
-## 📦 Deployment
+Then visit `http://localhost:8000`.
 
-### Vercel (Recommended)
-1. Connect this GitHub repo to Vercel
-2. Deploy automatically on every push
-3. Live in seconds!
+## Deployment
 
-### Manual
-Simply upload `automora_v3.html` and `images/` folder to any static hosting.
+This is a static site and does not require a build command, install step, or server runtime. For Vercel, connect the repository and publish the repository root. `vercel.json` rewrites clean page paths to `index.html`, so routes such as `/about` and `/services/website-development/business-corporate-website` work on direct visits and refreshes. For Netlify or another static host, configure its equivalent SPA fallback to `index.html`.
 
-## 👥 Team
+The canonical URL, social metadata, sitemap, and robots file currently use `https://www.automoratechsolutions.com/`. Update those values together if the production domain changes.
 
-- **Adarsh Sharma** - Co-Founder & Technical Architect
-- **Saurav Singh** - Co-Founder & Creative Director
+## External services
 
-## 📧 Contact
+- Google Fonts provides the site's typefaces.
+- WordPress.com mshots provides live project preview images.
+- Portfolio cards link to client websites.
 
-- **Email:** contact@automoratech.com
-- **WhatsApp:** [Click to Chat](https://wa.me/919876543210)
+Project and blog records use stable slugs and structured fields in `assets/js/content-catalog.js`, so a future admin panel can use the same content model with an API-backed store. The site itself has no runtime package dependencies.
 
----
+## Team
 
-Built with ⚡ by Automora Tech
+- **Adarsh Sharma** — Co-Founder & Technical Architect
+- **Saurav Singh** — Co-Founder & Creative Director
+
+## Contact
+
+- Email: contact@automoratech.com
+- [WhatsApp](https://wa.me/919876543210)

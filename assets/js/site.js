@@ -47,8 +47,8 @@ function closeMob(){
 
 /* ── SERVICES MEGA MENU ── */
 const serviceCatalog=window.AutomoraServiceCatalog||[];
-const contentCatalog=window.AutomoraContentCatalog||{projects:[],articles:[]};
-const blogArticles=contentCatalog.articles||[];
+let contentCatalog=window.AutomoraContentCatalog||{projects:[],articles:[]};
+let blogArticles=contentCatalog.articles||[];
 const servicesNavTrigger=document.getElementById('servicesNavTrigger');
 const servicesMenuLayer=document.getElementById('servicesMenuLayer');
 const servicesMenuPanel=document.getElementById('servicesMenu');
@@ -107,7 +107,7 @@ function blogVisualMarkup(article){
 function renderBlogCards(){
   const grid=document.getElementById('blogGrid');
   if(!grid)return;
-  grid.innerHTML=blogArticles.filter(article=>article.status!=='draft').map(article=>`<a class="blog-card" href="${blogArticlePath(article)}" onclick="openBlogArticle('${article.slug}',event)"><div class="blog-card-visual ${escapeServiceHtml(article.visual)}"><div class="blog-visual-top"><span>${escapeServiceHtml(article.eyebrow||article.category)}</span><span>↗</span></div>${blogVisualMarkup(article)}<span class="blog-date">${escapeServiceHtml(article.date)}</span></div><div class="blog-card-body"><span class="blog-category">${escapeServiceHtml(article.category)}</span><h3>${escapeServiceHtml(article.title)}</h3><p>${escapeServiceHtml(article.excerpt)}</p><span class="blog-read">Read Article <span>→</span></span></div></a>`).join('');
+  grid.innerHTML=blogArticles.filter(article=>article.status!=='draft').map(article=>`<a class="blog-card" href="${blogArticlePath(article)}" onclick="openBlogArticle('${article.slug}',event)"><div class="blog-card-visual ${escapeServiceHtml(article.visual)}"><div class="blog-visual-top"><span>${escapeServiceHtml(article.eyebrow||article.category)}</span><span>↗</span></div>${article.image?`<img class="blog-card-image" src="${escapeServiceHtml(article.image)}" alt="${escapeServiceHtml(article.seo?.ogImageAlt||article.title)}" loading="lazy">`:blogVisualMarkup(article)}<span class="blog-date">${escapeServiceHtml(article.date)}</span></div><div class="blog-card-body"><span class="blog-category">${escapeServiceHtml(article.category)}</span><h3>${escapeServiceHtml(article.title)}</h3><p>${escapeServiceHtml(article.excerpt)}</p><span class="blog-read">Read Article <span>→</span></span></div></a>`).join('');
 }
 function renderContentSections(){
   document.querySelectorAll('[data-project-grid]').forEach(grid=>{
@@ -139,24 +139,62 @@ function setServiceMetadata(slug,match){
 function blogArticlePath(article){return `/blog/${article.slug}`;}
 function setBlogArticleMetadata(article){
   const canonical=new URL(blogArticlePath(article),defaultCanonicalUrl).href;
-  document.title=article.seoTitle||`${article.title} | Automora Tech Solutions`;
-  metaDescription.content=article.seoDescription||article.excerpt;
-  canonicalLink.href=canonical;
-  ogTitleMeta.content=document.title;ogDescriptionMeta.content=metaDescription.content;ogUrlMeta.content=canonical;
-  twitterTitleMeta.content=document.title;twitterDescriptionMeta.content=metaDescription.content;twitterUrlMeta.content=canonical;
+  const seo=article.seo||{};
+  document.title=seo.metaTitle||article.seoTitle||`${article.title} | Automora Tech Solutions`;
+  metaDescription.content=seo.metaDescription||article.seoDescription||article.excerpt;
+  setMetaContent('meta[name="keywords"]',seo.metaTags||'');
+  setMetaContent('meta[name="robots"]',seo.metaRobots||'index, follow');
+  canonicalLink.href=seo.canonicalPath?new URL(seo.canonicalPath,defaultCanonicalUrl).href:canonical;
+  ogTitleMeta.content=seo.ogTitle||document.title;ogDescriptionMeta.content=seo.ogDescription||metaDescription.content;ogUrlMeta.content=seo.ogUrlPath?new URL(seo.ogUrlPath,defaultCanonicalUrl).href:canonical;
+  setMetaContent('meta[property="og:type"]',seo.ogType||'article');
+  setMetaContent('meta[property="og:image"]',seo.ogImage||article.image||'https://www.automoratechsolutions.com/images/Logo.png');
+  setMetaContent('meta[property="og:image:alt"]',seo.ogImageAlt||article.title);
+  setMetaContent('meta[property="og:site_name"]',seo.ogSiteName||'Automora Tech Solutions');
+  twitterTitleMeta.content=seo.twitterTitle||document.title;twitterDescriptionMeta.content=seo.twitterDescription||metaDescription.content;twitterUrlMeta.content=canonical;
+  setMetaContent('meta[name="twitter:card"]',seo.twitterCard||'summary_large_image');
+  setMetaContent('meta[name="twitter:image"]',seo.twitterImage||seo.ogImage||article.image||'https://www.automoratechsolutions.com/images/Logo.png');
+  setMetaContent('meta[name="twitter:image:alt"]',seo.twitterImageAlt||seo.ogImageAlt||article.title);
+  setMetaContent('meta[name="author"]',seo.schemaAuthor||article.author||'Automora Tech Solutions');
+  if(seo.schemaType||seo.schemaName||seo.schemaDescription){
+    const schema={ '@context':'https://schema.org','@type':seo.schemaType||'Article',headline:seo.schemaName||article.title,description:seo.schemaDescription||metaDescription.content,url:canonical,image:seo.schemaImage||seo.ogImage||article.image,author:{'@type':'Person',name:seo.schemaAuthor||article.author||'Automora Tech Solutions'},publisher:{'@type':'Organization',name:seo.schemaPublisher||'Automora Tech Solutions'}};
+    if(seo.schemaJson){try{Object.assign(schema,JSON.parse(seo.schemaJson));}catch{}}
+    updateArticleSchema(schema);
+  }
+}
+function setMetaContent(selector,value){let tag=document.querySelector(selector);if(!tag){const match=selector.match(/(name|property)="([^"]+)"/);if(!match)return;tag=document.createElement('meta');tag.setAttribute(match[1],match[2]);document.head.appendChild(tag);}tag.content=value;}
+function updateArticleSchema(value){let tag=document.getElementById('managedArticleSchema');if(!tag){tag=document.createElement('script');tag.id='managedArticleSchema';tag.type='application/ld+json';document.head.appendChild(tag);}tag.textContent=JSON.stringify(value);}
+function updateWorkSchema(){
+  const projects=(contentCatalog.projects||[]).filter(project=>project.status!=='draft');
+  if(!projects.length)return;
+  const schema={'@context':'https://schema.org','@type':'ItemList',name:contentCatalog.workMeta?.seo?.metaTitle||'Selected Work | Automora Tech Solutions',itemListElement:projects.map((project,index)=>({
+    '@type':'ListItem',position:index+1,item:{'@type':'CreativeWork',name:project.seo?.metaTitle||project.title,description:project.seo?.metaDescription||project.categoryLabel||project.title,url:project.url,image:project.seo?.ogImage||project.image,keywords:project.seo?.metaTags||undefined}
+  }))};
+  let tag=document.getElementById('managedWorkSchema');if(!tag){tag=document.createElement('script');tag.id='managedWorkSchema';tag.type='application/ld+json';document.head.appendChild(tag);}tag.textContent=JSON.stringify(schema);
 }
 function setPageMetadata(page){
   const metadata=pageMetadata[page]||pageMetadata.home;
   const canonical=new URL(pagePaths[page]||'/',defaultCanonicalUrl).href;
-  document.title=metadata.title;
-  metaDescription.content=metadata.description;
-  canonicalLink.href=canonical;
-  ogTitleMeta.content=page==='home'?defaultOgTitle:metadata.title;
-  ogDescriptionMeta.content=page==='home'?defaultOgDescription:metadata.description;
-  ogUrlMeta.content=canonical;
-  twitterTitleMeta.content=page==='home'?defaultTwitterTitle:metadata.title;
-  twitterDescriptionMeta.content=page==='home'?defaultTwitterDescription:metadata.description;
-  twitterUrlMeta.content=page==='home'?defaultTwitterUrl:canonical;
+  const seo=page==='work'?(contentCatalog.workMeta?.seo||{}):{};
+  const title=seo.metaTitle||metadata.title,description=seo.metaDescription||metadata.description;
+  document.title=title;
+  metaDescription.content=description;
+  setMetaContent('meta[name="keywords"]',seo.metaTags||'');
+  setMetaContent('meta[name="robots"]',seo.metaRobots||'index, follow');
+  canonicalLink.href=seo.canonicalPath?new URL(seo.canonicalPath,defaultCanonicalUrl).href:canonical;
+  ogTitleMeta.content=seo.ogTitle||(page==='home'?defaultOgTitle:title);
+  ogDescriptionMeta.content=seo.ogDescription||(page==='home'?defaultOgDescription:description);
+  ogUrlMeta.content=seo.ogUrlPath?new URL(seo.ogUrlPath,defaultCanonicalUrl).href:canonical;
+  setMetaContent('meta[property="og:type"]',seo.ogType||'website');
+  setMetaContent('meta[property="og:site_name"]',seo.ogSiteName||'Automora Tech Solutions');
+  setMetaContent('meta[property="og:image"]',seo.ogImage||'https://www.automoratechsolutions.com/images/Logo.png');
+  setMetaContent('meta[property="og:image:alt"]',seo.ogImageAlt||'Automora Tech Solutions');
+  twitterTitleMeta.content=seo.twitterTitle||(page==='home'?defaultTwitterTitle:title);
+  twitterDescriptionMeta.content=seo.twitterDescription||(page==='home'?defaultTwitterDescription:description);
+  twitterUrlMeta.content=canonical;
+  setMetaContent('meta[name="twitter:card"]',seo.twitterCard||'summary_large_image');
+  setMetaContent('meta[name="twitter:image"]',seo.twitterImage||seo.ogImage||'https://www.automoratechsolutions.com/images/Logo.png');
+  setMetaContent('meta[name="twitter:image:alt"]',seo.twitterImageAlt||seo.ogImageAlt||'Automora Tech Solutions');
+  if(page==='work')updateWorkSchema();
 }
 function renderServicesMenu(){
   document.getElementById('servicesMenuGrid').innerHTML=serviceCatalog.map(group=>
@@ -225,6 +263,13 @@ function openServicePage(slug,event,updateHistory=true){
   go('service-detail',servicesNavTrigger,false);
 }
 function restoreServiceRoute(){
+  if((window.location.pathname.replace(/\/+$/,'')||'/')==='/admin'||(window.location.hostname.startsWith('admin.')&&window.location.pathname==='/')){
+    if(window.location.hostname.startsWith('admin.')&&window.location.pathname==='/')window.history.replaceState({admin:true},'','/admin');
+    document.body.classList.add('admin-mode');
+    document.getElementById('adminApp').classList.add('visible');
+    setMetaContent('meta[name="robots"]','noindex, nofollow');
+    return;
+  }
   const legacySlug=new URLSearchParams(window.location.search).get('service');
   if(legacySlug&&serviceBySlug(legacySlug)){
     const match=serviceBySlug(legacySlug),path=servicePath(match);
@@ -317,7 +362,7 @@ function openBlogArticle(slug,event,updateHistory=true){
   if(!article)return;
   closeServicesMenu();
   const detail=document.getElementById('blogArticlePage');
-  const visual=`<div class="blog-post-cover blog-card-visual ${escapeServiceHtml(article.visual)}"><div class="blog-visual-top"><span>${escapeServiceHtml(article.eyebrow||article.category)}</span><span>↗</span></div>${blogVisualMarkup(article)}</div>`;
+  const visual=article.image?`<img class="blog-post-cover-image" src="${escapeServiceHtml(article.image)}" alt="${escapeServiceHtml(article.seo?.ogImageAlt||article.title)}">`:`<div class="blog-post-cover blog-card-visual ${escapeServiceHtml(article.visual)}"><div class="blog-visual-top"><span>${escapeServiceHtml(article.eyebrow||article.category)}</span><span>↗</span></div>${blogVisualMarkup(article)}</div>`;
   detail.innerHTML=`<div class="blog-post-top"><a href="/blog" onclick="go('blog',document.getElementById('blogNavTrigger'),event)">← All articles</a><span>INSIGHTS / AUTOMORA</span></div><header class="blog-post-header"><span class="blog-category">${escapeServiceHtml(article.category)}</span><time class="blog-article-date">${escapeServiceHtml(article.date)}</time><h1>${escapeServiceHtml(article.title)}</h1><p>${escapeServiceHtml(article.excerpt)}</p></header>${visual}<div class="blog-post-copy">${article.body}</div><div class="blog-post-footer"><a href="/blog" onclick="go('blog',document.getElementById('blogNavTrigger'),event)">← Back to all articles</a></div>`;
   if(updateHistory&&window.location.protocol!=='file:'){
     const path=blogArticlePath(article);
@@ -355,6 +400,15 @@ function go(id,btn,updateHistory=true){
 document.getElementById('page-home').appendChild(ft);
 window.addEventListener('popstate',restoreServiceRoute);
 restoreServiceRoute();
+if(window.location.protocol!=='file:'&&!document.body.classList.contains('admin-mode')){
+  fetch('/api/content',{headers:{Accept:'application/json'}}).then(response=>response.ok?response.json():null).then(managed=>{
+    if(!managed)return;
+    contentCatalog={...contentCatalog,...managed};
+    blogArticles=contentCatalog.articles||[];
+    renderContentSections();
+    restoreServiceRoute();
+  }).catch(()=>{});
+}
 
 
 /* ── REVEAL ── */

@@ -1,0 +1,162 @@
+{
+  "projects": [
+    {
+      "slug": "uvacas-premium-corporate-gifting",
+      "title": "UVACAS — Premium Corporate Gifting",
+      "client": "UVACAS Gifting",
+      "url": "https://uvacasgifting.com/",
+      "category": "ecomm",
+      "categoryLabel": "E-Commerce · Corporate Gifting · 2025",
+      "image": "https://s.wordpress.com/mshots/v1/https%3A//uvacasgifting.com?w=900",
+      "alt": "UVACAS corporate gifting website preview",
+      "pattern": "patt-dots",
+      "tone": "bg-a",
+      "homeClass": "bc3",
+      "stats": [
+        [
+          "500+",
+          "Products"
+        ],
+        [
+          "Pan-India",
+          "Delivery"
+        ]
+      ],
+      "featured": true
+    },
+    {
+      "slug": "misty-cascades-luxury-villas",
+      "title": "Misty Cascades — Luxury Villas, Karjat",
+      "client": "Misty Cascades",
+      "url": "https://mistycascades.com/",
+      "category": "web",
+      "categoryLabel": "Hospitality · Luxury Villas · 2025",
+      "image": "https://s.wordpress.com/mshots/v1/https%3A//mistycascades.com?w=900",
+      "alt": "Misty Cascades luxury villas website preview",
+      "pattern": "patt-lines",
+      "tone": "bg-b",
+      "homeClass": "bc4",
+      "stats": [
+        [
+          "4.9★",
+          "Rated"
+        ],
+        [
+          "Private",
+          "Villas"
+        ]
+      ],
+      "featured": true
+    },
+    {
+      "slug": "jmj-security-surveillance",
+      "title": "JMJ Solutions — Security & Surveillance, Mumbai",
+      "client": "JMJ Solutions",
+      "url": "https://www.jmjsolutions.in/",
+      "category": "web",
+      "categoryLabel": "Security · Surveillance · 2025",
+      "image": "https://s.wordpress.com/mshots/v1/https%3A//www.jmjsolutions.in?w=900",
+      "alt": "JMJ Solutions security website preview",
+      "pattern": "patt-grid",
+      "tone": "bg-c",
+      "homeClass": "bc5",
+      "stats": [
+        [
+          "150+",
+          "Societies"
+        ],
+        [
+          "Since 2016",
+          "Mumbai"
+        ]
+      ],
+      "featured": true
+    },
+    {
+      "slug": "hope-wellness-yoga",
+      "title": "The Hope Wellness — Yoga & Holistic Healing",
+      "client": "The Hope Wellness",
+      "url": "https://www.thehopewellness.com/",
+      "category": "web",
+      "categoryLabel": "Wellness · Yoga & Naturopathy · 2025",
+      "image": "https://s.wordpress.com/mshots/v1/https%3A//www.thehopewellness.com?w=900",
+      "alt": "The Hope Wellness yoga website preview",
+      "pattern": "patt-grid",
+      "tone": "bg-d",
+      "homeClass": "bc1",
+      "stats": [
+        [
+          "8500+",
+          "Lives"
+        ],
+        [
+          "11+ Yrs",
+          "Experience"
+        ]
+      ],
+      "featured": true
+    },
+    {
+      "slug": "hitech-computer-it-security",
+      "title": "Hi-Tech Computer — IT & Security Solutions",
+      "client": "Hi-Tech Computer",
+      "url": "https://www.hitech.computer/",
+      "category": "web",
+      "categoryLabel": "IT Retail · Hardware & Security · 2025",
+      "image": "https://s.wordpress.com/mshots/v1/https%3A//www.hitech.computer?w=900",
+      "alt": "Hi-Tech Computer IT and security website preview",
+      "pattern": "patt-dots",
+      "tone": "bg-e",
+      "homeClass": "bc2",
+      "stats": [
+        [
+          "1000+",
+          "Clients"
+        ],
+        [
+          "Since 2002",
+          "Thane"
+        ]
+      ],
+      "featured": true
+    }
+  ],
+  "articles": [
+    {
+      "slug": "business-website-conversion",
+      "category": "Web Development",
+      "date": "Nov 18, 2026",
+      "excerpt": "Clear messaging, useful proof, and a focused next step can turn your website into a stronger sales tool.",
+      "visual": "blog-visual-web",
+      "eyebrow": "WEB STRATEGY / 01",
+      "seoTitle": "What Makes a Business Website Convert? | Automora",
+      "seoDescription": "Learn how clear messaging, trust signals, and focused calls to action help a business website convert visitors into enquiries.",
+      "title": "What makes a business website turn visits into enquiries?",
+      "body": "<p>A useful business website gives visitors a clear answer to three questions: what you do, who you help, and what they should do next. When those answers are easy to find, the site can support a real sales conversation instead of acting as a digital brochure.</p><h3>Start with the visitor's decision</h3><p>Organize each page around the questions a potential customer is likely to ask. Put the core offer and a direct next step near the top, then use proof, process details, and helpful answers to build confidence as they continue.</p><p>Keep navigation focused and use specific calls to action. “Book a consultation” or “Request a quote” sets a clearer expectation than a generic “Learn more.”</p><h3>Make the experience dependable</h3><p>Fast loading, readable text, accessible controls, and a layout that works well on phones all reduce friction. Review the important journey regularly: land on a page, understand the offer, find proof, and contact the business.</p><p>A high-converting website is built through clear communication and steady improvement. Track meaningful enquiries, learn where visitors get stuck, and refine the pages around what customers actually need.</p>"
+    },
+    {
+      "slug": "where-to-start-with-ai-automation",
+      "category": "AI Automation",
+      "date": "Nov 06, 2026",
+      "excerpt": "Choose a repeatable workflow, define a clear result, and keep people in control of important decisions.",
+      "visual": "blog-visual-ai",
+      "eyebrow": "INTELLIGENT SYSTEMS / 02",
+      "seoTitle": "Where to Start with AI Automation | Automora",
+      "seoDescription": "A practical way for growing businesses to choose their first AI automation workflow and measure its value.",
+      "title": "Where should a growing business start with AI automation?",
+      "body": "<p>AI automation works best when it takes repetitive work off a team's plate while leaving people in control of important decisions. The best first project is usually a frequent, well-understood task with a clear outcome, rather than a broad attempt to automate everything at once.</p><h3>Choose a workflow with a visible payoff</h3><p>Look for repeated steps such as sorting incoming enquiries, collecting information, routing requests, or preparing routine follow-ups. Map the current process first, including exceptions and the moments when a person needs to step in.</p><p>Then define one measurable goal: reduce response time, avoid duplicate data entry, or make sure every enquiry gets an owner. A narrow goal makes it easier to judge whether the automation is helping.</p><h3>Keep a human handoff</h3><p>Give people a simple way to review uncertain cases, correct errors, and take over a conversation. Test the workflow with real examples before expanding it, and monitor both the time saved and the quality of the customer experience.</p><p>Once the first workflow is dependable, document it and use what you learned to choose the next one. Small, connected improvements tend to create more lasting value than a large system with unclear responsibilities.</p>"
+    },
+    {
+      "slug": "local-seo-checklist-small-business",
+      "category": "SEO & Digital Marketing",
+      "date": "Oct 22, 2026",
+      "excerpt": "Keep business information accurate and build genuinely useful pages for the places you serve.",
+      "visual": "blog-visual-seo",
+      "eyebrow": "LOCAL VISIBILITY / 03",
+      "seoTitle": "Local SEO Checklist for Small Businesses | Automora",
+      "seoDescription": "A straightforward local SEO checklist covering business profiles, reviews, and useful location pages.",
+      "title": "A straightforward local SEO checklist for small businesses",
+      "body": "<p>Local search visibility starts with consistent, useful information about the business. Customers should be able to confirm what you offer, where you operate, and how to contact you without having to piece together details from different sources.</p><h3>Get the basics in order</h3><p>Keep your business name, address, phone number, hours, and service details accurate across your website and business profiles. Choose categories that describe the work you actually do, add current photos, and answer common questions clearly on relevant pages.</p><p>Reviews help potential customers make decisions. Ask for honest feedback after a completed job, respond thoughtfully, and use recurring questions in reviews to improve your service information.</p><h3>Build useful local pages</h3><p>Make each location or service page genuinely helpful. Include specific services, coverage areas, practical details, and a clear way to get in touch. Avoid copying the same generic text across many pages.</p><p>Local SEO is ongoing maintenance. Check that information stays current, monitor the searches and enquiries that matter, and make updates when your business or customer needs change.</p>"
+    }
+  ]
+}

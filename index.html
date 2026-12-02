@@ -145,7 +145,7 @@
 </script>
 
 <link rel="stylesheet" href="assets/css/site.css">
-<link rel="stylesheet" href="assets/css/admin.css">
+<link rel="stylesheet" href="assets/css/admin.css?v=20261202-5">
 </head>
 <body>
 
@@ -165,7 +165,7 @@
   <div class="nav-center">
     <div class="nav-pills">
       <button class="np on" onclick="go('home',this)">Home</button>
-      <button class="np services-nav-trigger" id="servicesNavTrigger" aria-haspopup="true" aria-expanded="false" aria-controls="servicesMenuLayer" onclick="toggleServicesMenu(event)">Services <span class="services-nav-chevron" aria-hidden="true">⌄</span></button>
+      <button class="np services-nav-trigger" id="servicesNavTrigger" aria-haspopup="true" aria-expanded="false" aria-controls="servicesMenuLayer" onclick="openAllServices(event)">Services <span class="services-nav-chevron" aria-hidden="true">⌄</span></button>
       <button class="np" id="blogNavTrigger" onclick="go('blog',this)">Blog</button>
       <button class="np" onclick="go('work',this)">Work</button>
       <button class="np" onclick="go('about',this)">About</button>
@@ -1031,13 +1031,9 @@
 </div><!-- /contact -->
 
 <div id="page-blog" class="page">
-  <section class="blog-hero">
-    <div class="chip">AUTOMORA / INSIGHTS</div>
-    <h1 class="blog-title">The Automora <em>Knowledge Hub</em></h1>
-    <p>Practical guidance on software, web development, AI automation, and digital growth for ambitious businesses.</p>
-  </section>
+  <section class="blog-hero"><div class="blog-hero-inner"><div class="chip">AUTOMORA / INSIGHTS</div><h1 class="blog-title">Blogs <em>Automora</em></h1><p>Actionable ideas on software, web development, AI automation, and digital growth for ambitious businesses.</p><div class="blog-hero-meta"><span>FIELD NOTES FOR GROWING BUSINESSES</span><span>INSIGHT / STRATEGY / TECHNOLOGY</span></div></div></section>
   <section class="blog-content">
-    <div class="blog-section-heading"><div><span class="blog-section-kicker">Ideas for what's next</span><h2>Latest articles</h2></div><p>Notes from our work across technology and growth.</p></div>
+    <div class="blog-section-heading"><div><span class="blog-section-kicker">The Automora journal</span><h2>Latest articles</h2></div><label class="blog-search"><span>⌕</span><input id="blogSearch" type="search" placeholder="Search articles…" aria-label="Search articles"></label></div>
     <!-- Article cards are rendered from the shared content catalog. -->
     <div class="blog-grid" id="blogGrid" data-blog-grid></div>
   </section>
@@ -1128,6 +1124,6 @@
 <script src="assets/js/service-catalog.js" defer></script>
 <script src="assets/js/content-catalog.js" defer></script>
 <script src="assets/js/site.js" defer></script>
-<script src="assets/js/admin.js" defer></script>
+<script src="assets/js/admin.js?v=20261202-5" defer></script>
 </body>
 </html>

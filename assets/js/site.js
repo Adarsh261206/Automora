@@ -46,8 +46,8 @@ function closeMob(){
 }
 
 /* ── SERVICES MEGA MENU ── */
-const serviceCatalog=window.AutomoraServiceCatalog||[];
-let contentCatalog=window.AutomoraContentCatalog||{projects:[],articles:[]};
+let contentCatalog=window.AutomoraContentCatalog||{projects:[],articles:[],services:window.AutomoraServiceCatalog||[]};
+let serviceCatalog=contentCatalog.services||window.AutomoraServiceCatalog||[];
 let blogArticles=contentCatalog.articles||[];
 const servicesNavTrigger=document.getElementById('servicesNavTrigger');
 const servicesMenuLayer=document.getElementById('servicesMenuLayer');
@@ -107,7 +107,9 @@ function blogVisualMarkup(article){
 function renderBlogCards(){
   const grid=document.getElementById('blogGrid');
   if(!grid)return;
-  grid.innerHTML=blogArticles.filter(article=>article.status!=='draft').map(article=>`<a class="blog-card" href="${blogArticlePath(article)}" onclick="openBlogArticle('${article.slug}',event)"><div class="blog-card-visual ${escapeServiceHtml(article.visual)}"><div class="blog-visual-top"><span>${escapeServiceHtml(article.eyebrow||article.category)}</span><span>↗</span></div>${article.image?`<img class="blog-card-image" src="${escapeServiceHtml(article.image)}" alt="${escapeServiceHtml(article.seo?.ogImageAlt||article.title)}" loading="lazy">`:blogVisualMarkup(article)}<span class="blog-date">${escapeServiceHtml(article.date)}</span></div><div class="blog-card-body"><span class="blog-category">${escapeServiceHtml(article.category)}</span><h3>${escapeServiceHtml(article.title)}</h3><p>${escapeServiceHtml(article.excerpt)}</p><span class="blog-read">Read Article <span>→</span></span></div></a>`).join('');
+  const query=(document.getElementById('blogSearch')?.value||'').trim().toLowerCase();
+  const articles=blogArticles.filter(article=>article.status!=='draft'&&`${article.title} ${article.category} ${article.excerpt}`.toLowerCase().includes(query));
+  grid.innerHTML=articles.length?articles.map(article=>`<a class="blog-card" href="${blogArticlePath(article)}" onclick="openBlogArticle('${article.slug}',event)"><div class="blog-card-visual ${escapeServiceHtml(article.visual)}"><div class="blog-visual-top"><span>${escapeServiceHtml(article.eyebrow||article.category)}</span><span>↗</span></div>${article.image?`<img class="blog-card-image" src="${escapeServiceHtml(article.image)}" alt="${escapeServiceHtml(article.seo?.ogImageAlt||article.title)}" loading="lazy">`:blogVisualMarkup(article)}<span class="blog-date">${escapeServiceHtml(article.date)}</span></div><div class="blog-card-body"><span class="blog-category">${escapeServiceHtml(article.category)}</span><h3>${escapeServiceHtml(article.title)}</h3><p>${escapeServiceHtml(article.excerpt)}</p><span class="blog-read">Read Article <span>→</span></span></div></a>`).join(''):'<div class="blog-empty">No articles match your search.</div>';
 }
 function renderContentSections(){
   document.querySelectorAll('[data-project-grid]').forEach(grid=>{
@@ -125,16 +127,25 @@ function serviceLink(slug,title,className=''){
   return `<a class="${className}" href="${match?servicePath(match):'/services'}" onclick="openServicePage('${slug}',event)">${escapeServiceHtml(title)}</a>`;
 }
 function setServiceMetadata(slug,match){
-  document.title=`${match.item.title} | Automora Tech Solutions`;
-  metaDescription.content=match.item.summary;
+  const seo=match.item.seo||{};
+  document.title=seo.metaTitle||`${match.item.title} | Automora Tech Solutions`;
+  metaDescription.content=seo.metaDescription||match.item.summary;
+  setMetaContent('meta[name="keywords"]',seo.metaTags||'');
+  setMetaContent('meta[name="robots"]',seo.metaRobots||'index, follow');
   const pageUrl=new URL(servicePath(match),defaultCanonicalUrl);
-  canonicalLink.href=pageUrl.origin+pageUrl.pathname+pageUrl.search;
-  ogTitleMeta.content=document.title;
-  ogDescriptionMeta.content=match.item.summary;
-  ogUrlMeta.content=canonicalLink.href;
-  twitterTitleMeta.content=document.title;
-  twitterDescriptionMeta.content=match.item.summary;
+  canonicalLink.href=seo.canonicalPath?new URL(seo.canonicalPath,defaultCanonicalUrl).href:pageUrl.origin+pageUrl.pathname+pageUrl.search;
+  ogTitleMeta.content=seo.ogTitle||document.title;
+  ogDescriptionMeta.content=seo.ogDescription||metaDescription.content;
+  ogUrlMeta.content=seo.ogUrlPath?new URL(seo.ogUrlPath,defaultCanonicalUrl).href:canonicalLink.href;
+  setMetaContent('meta[property="og:type"]',seo.ogType||'website');
+  setMetaContent('meta[property="og:image"]',seo.ogImage||'https://www.automoratechsolutions.com/images/Logo.png');
+  setMetaContent('meta[property="og:image:alt"]',seo.ogImageAlt||match.item.title);
+  twitterTitleMeta.content=seo.twitterTitle||document.title;
+  twitterDescriptionMeta.content=seo.twitterDescription||metaDescription.content;
   twitterUrlMeta.content=canonicalLink.href;
+  setMetaContent('meta[name="twitter:card"]',seo.twitterCard||'summary_large_image');
+  setMetaContent('meta[name="twitter:image"]',seo.twitterImage||seo.ogImage||'https://www.automoratechsolutions.com/images/Logo.png');
+  setMetaContent('meta[name="twitter:image:alt"]',seo.twitterImageAlt||seo.ogImageAlt||match.item.title);
 }
 function blogArticlePath(article){return `/blog/${article.slug}`;}
 function setBlogArticleMetadata(article){
@@ -314,6 +325,7 @@ function getPageNavButton(page){
 renderServicesMenu();
 renderMobileServiceMenu();
 renderContentSections();
+document.getElementById('blogSearch')?.addEventListener('input',renderBlogCards);
 
 let servicesMenuCloseTimer;
 function openServicesMenu(){
@@ -350,7 +362,8 @@ servicesNavTrigger.addEventListener('pointerleave',scheduleServicesMenuClose);
 servicesMenuLayer.addEventListener('pointerleave',scheduleServicesMenuClose);
 servicesMenuPanel.addEventListener('pointerenter',()=>clearTimeout(servicesMenuCloseTimer));
 servicesMenuPanel.addEventListener('pointerleave',scheduleServicesMenuClose);
-function openAllServices(){
+function openAllServices(event){
+  if(event){event.preventDefault();event.stopPropagation();}
   closeServicesMenu();
   go('services',document.getElementById('servicesNavTrigger'));
 }
@@ -363,13 +376,18 @@ function openBlogArticle(slug,event,updateHistory=true){
   closeServicesMenu();
   const detail=document.getElementById('blogArticlePage');
   const visual=article.image?`<img class="blog-post-cover-image" src="${escapeServiceHtml(article.image)}" alt="${escapeServiceHtml(article.seo?.ogImageAlt||article.title)}">`:`<div class="blog-post-cover blog-card-visual ${escapeServiceHtml(article.visual)}"><div class="blog-visual-top"><span>${escapeServiceHtml(article.eyebrow||article.category)}</span><span>↗</span></div>${blogVisualMarkup(article)}</div>`;
-  detail.innerHTML=`<div class="blog-post-top"><a href="/blog" onclick="go('blog',document.getElementById('blogNavTrigger'),event)">← All articles</a><span>INSIGHTS / AUTOMORA</span></div><header class="blog-post-header"><span class="blog-category">${escapeServiceHtml(article.category)}</span><time class="blog-article-date">${escapeServiceHtml(article.date)}</time><h1>${escapeServiceHtml(article.title)}</h1><p>${escapeServiceHtml(article.excerpt)}</p></header>${visual}<div class="blog-post-copy">${article.body}</div><div class="blog-post-footer"><a href="/blog" onclick="go('blog',document.getElementById('blogNavTrigger'),event)">← Back to all articles</a></div>`;
+  const recent=blogArticles.filter(item=>item.status!=='draft'&&item.slug!==article.slug).slice(0,5);
+  detail.innerHTML=`<div class="blog-post-top"><a href="/blog" onclick="go('blog',document.getElementById('blogNavTrigger'),event)">← All articles</a><span>INSIGHTS / AUTOMORA</span></div><div class="blog-article-layout"><div class="blog-article-main"><header class="blog-post-header"><span class="blog-category">${escapeServiceHtml(article.category)}</span><time class="blog-article-date">${escapeServiceHtml(article.date)}</time><h1>${escapeServiceHtml(article.title)}</h1><p>${escapeServiceHtml(article.excerpt)}</p></header>${visual}<div class="blog-post-copy">${article.body}</div><div class="blog-post-footer"><a href="/blog" onclick="go('blog',document.getElementById('blogNavTrigger'),event)">← Back to all articles</a></div></div><aside class="blog-article-sidebar"><label class="blog-search"><span>⌕</span><input type="search" placeholder="Search articles…" aria-label="Search articles" oninput="searchBlogs(this.value)"></label><section class="blog-sidebar-panel"><span class="blog-section-kicker">Keep exploring</span><h2>Related articles</h2>${recent.length?recent.map(item=>`<a class="blog-sidebar-link" href="${blogArticlePath(item)}" onclick="openBlogArticle('${item.slug}',event)">${item.image?`<img src="${escapeServiceHtml(item.image)}" alt="" loading="lazy">`:`<span class="blog-sidebar-art ${escapeServiceHtml(item.visual)}">✳</span>`}<span><small>${escapeServiceHtml(item.category||'Insights')}</small><b>${escapeServiceHtml(item.title)}</b></span></a>`).join(''):'<p class="blog-sidebar-empty">More articles coming soon.</p>'}<a class="blog-sidebar-all" href="/blog" onclick="go('blog',document.getElementById('blogNavTrigger'),event)">Browse all articles ↗</a></section></aside></div>`;
   if(updateHistory&&window.location.protocol!=='file:'){
     const path=blogArticlePath(article);
     if(window.location.pathname!==path)window.history.pushState({blogSlug:article.slug},'',path);
   }
   setBlogArticleMetadata(article);
   go('blog-article',document.getElementById('blogNavTrigger'),false);
+}
+function searchBlogs(value){
+  const search=document.getElementById('blogSearch');
+  if(search){search.value=value;renderBlogCards();go('blog',document.getElementById('blogNavTrigger'));}
 }
 
 /* ── PAGE NAV ── */
@@ -405,6 +423,9 @@ if(window.location.protocol!=='file:'&&!document.body.classList.contains('admin-
     if(!managed)return;
     contentCatalog={...contentCatalog,...managed};
     blogArticles=contentCatalog.articles||[];
+    serviceCatalog=contentCatalog.services||serviceCatalog;
+    renderServicesMenu();
+    renderMobileServiceMenu();
     renderContentSections();
     restoreServiceRoute();
   }).catch(()=>{});

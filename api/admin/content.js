@@ -6,7 +6,7 @@ module.exports = async function handler(req, res) {
     if (req.method === 'GET') return json(res, 200, await loadContent());
     if (req.method !== 'PUT') return json(res, 405, { error: 'Method not allowed.' });
     const content = await readBody(req, 2_000_000);
-    if (!content || !Array.isArray(content.articles) || !Array.isArray(content.projects)) return json(res, 400, { error: 'Content must include blog and work records.' });
+    if (!content || !Array.isArray(content.articles) || !Array.isArray(content.projects) || !Array.isArray(content.services)) return json(res, 400, { error: 'Content must include blog, work, and service records.' });
     for (const article of content.articles) {
       if (typeof article.body === 'string') {
         article.body = article.body

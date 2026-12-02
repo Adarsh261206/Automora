@@ -11,6 +11,7 @@ const content = JSON.parse(await readFile(contentSource, 'utf8'));
 const publicContent = {
   projects: (content.projects || []).filter(item => item.status !== 'draft'),
   articles: (content.articles || []).filter(item => item.status !== 'draft'),
+  services: content.services || [],
   workMeta: content.workMeta || {}
 };
 const sourceHtml = await readFile(path.join(root, 'index.html'), 'utf8');
@@ -24,6 +25,7 @@ for (const entry of await readdir(root, { withFileTypes: true })) {
   await cp(path.join(root, entry.name), path.join(output, entry.name), { recursive: true });
 }
 await writeFile(path.join(output, 'assets/js/content-catalog.js'), `window.AutomoraContentCatalog=${JSON.stringify(publicContent)};\n`);
+await writeFile(path.join(output, 'assets/js/service-catalog.js'), `window.AutomoraServiceCatalog=${JSON.stringify(publicContent.services)};\n`);
 
 function esc(value = '') {
   return String(value).replace(/[&<>"']/g, character => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[character]);
@@ -95,19 +97,35 @@ for (const article of (content.articles || []).filter(item => item.status !== 'd
   const articleSeo = { ...(article.seo || {}), schemaAuthor: article.seo?.schemaAuthor || article.author || 'Automora Tech Solutions' };
   let html = setHead(sourceHtml, title, description, route, articleSeo, 'article', article.image || `${baseUrl}/images/Logo.png`);
   html = activatePage(html, 'blog-article');
-  const body = `<div class="blog-post-top"><a href="/blog">← All articles</a><span>INSIGHTS / AUTOMORA</span></div><header class="blog-post-header"><span class="blog-category">${esc(article.category || 'Insights')}</span><time class="blog-article-date">${esc(article.date || '')}</time><h1>${esc(article.title)}</h1><p>${esc(article.excerpt || '')}</p></header>${article.image ? `<img class="blog-post-cover" src="${esc(article.image)}" alt="${esc(article.seo?.ogImageAlt || article.title)}">` : ''}<div class="blog-post-copy">${article.body || ''}</div>`;
+  const related = (content.articles || []).filter(item => item.status !== 'draft' && item.slug !== article.slug).slice(0, 5);
+  const relatedMarkup = related.length ? related.map(item => `<a class="blog-sidebar-link" href="/blog/${esc(item.slug)}">${item.image ? `<img src="${esc(item.image)}" alt="" loading="lazy">` : `<span class="blog-sidebar-art ${esc(item.visual || '')}">✳</span>`}<span><small>${esc(item.category || 'Insights')}</small><b>${esc(item.title)}</b></span></a>`).join('') : '<p class="blog-sidebar-empty">More articles coming soon.</p>';
+  const visual = article.image ? `<img class="blog-post-cover-image" src="${esc(article.image)}" alt="${esc(article.seo?.ogImageAlt || article.title)}">` : `<div class="blog-post-cover blog-card-visual ${esc(article.visual || '')}"><div class="blog-visual-top"><span>${esc(article.eyebrow || article.category || 'AUTOMORA / INSIGHTS')}</span><span>↗</span></div></div>`;
+  const body = `<div class="blog-post-top"><a href="/blog">← All articles</a><span>INSIGHTS / AUTOMORA</span></div><div class="blog-article-layout"><div class="blog-article-main"><header class="blog-post-header"><span class="blog-category">${esc(article.category || 'Insights')}</span><time class="blog-article-date">${esc(article.date || '')}</time><h1>${esc(article.title)}</h1><p>${esc(article.excerpt || '')}</p></header>${visual}<div class="blog-post-copy">${article.body || ''}</div><div class="blog-post-footer"><a href="/blog">← Back to all articles</a></div></div><aside class="blog-article-sidebar"><label class="blog-search"><span>⌕</span><input type="search" placeholder="Search articles…" aria-label="Search articles" oninput="searchBlogs(this.value)"></label><section class="blog-sidebar-panel"><span class="blog-section-kicker">Keep exploring</span><h2>Related articles</h2>${relatedMarkup}<a class="blog-sidebar-all" href="/blog">Browse all articles ↗</a></section></aside></div>`;
   html = html.replace(/(<article id="blogArticlePage" class="blog-article-page">)[\s\S]*?(<\/article>)/i, `$1${body}$2`);
   const destination = path.join(output, 'blog', article.slug);
   await mkdir(destination, { recursive: true });
   await writeFile(path.join(destination, 'index.html'), html);
 }
 
+const serviceRoutes = [];
+for (const group of content.services || []) {
+  const entries = [{ item: group, route: `/services/${group.slug}` }, ...(group.subservices || []).map(item => ({ item, route: `/services/${group.slug}/${item.slug}` }))];
+  for (const { item, route } of entries) {
+    let html = setHead(sourceHtml, item.seo?.metaTitle || `${item.title} | Automora Tech Solutions`, item.seo?.metaDescription || item.summary || '', route, item.seo || {});
+    html = activatePage(html, 'service-detail');
+    const destination = path.join(output, route.replace(/^\//, ''));
+    await mkdir(destination, { recursive: true });
+    await writeFile(path.join(destination, 'index.html'), html);
+    serviceRoutes.push(route);
+  }
+}
+
 const sitemapPath = path.join(output, 'sitemap.xml');
 let sitemap = await readFile(sitemapPath, 'utf8');
 const lastmod = new Date().toISOString().slice(0, 10);
-const publicRoutes = ['/work', ...(content.articles || []).filter(item => item.status !== 'draft').map(item => `/blog/${item.slug}`)];
+const publicRoutes = ['/work', ...serviceRoutes, ...(content.articles || []).filter(item => item.status !== 'draft').map(item => `/blog/${item.slug}`)];
 const sitemapEntries = publicRoutes.filter(route => !sitemap.includes(`<loc>${baseUrl}${route}</loc>`)).map(route => `  <url><loc>${baseUrl}${route}</loc><lastmod>${lastmod}</lastmod><changefreq>monthly</changefreq><priority>${route === '/work' ? '0.8' : '0.7'}</priority></url>`).join('\n');
 if (sitemapEntries) sitemap = sitemap.replace('</urlset>', `${sitemapEntries}\n</urlset>`);
 await writeFile(sitemapPath, sitemap);
 
-console.log(`Built static site with ${content.articles.filter(item => item.status !== 'draft').length} SEO-ready blog pages and the work page.`);
+console.log(`Built static site with ${content.articles.filter(item => item.status !== 'draft').length} blog pages, ${serviceRoutes.length} SEO-ready service pages, and the work page.`);

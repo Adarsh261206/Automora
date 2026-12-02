@@ -74,14 +74,14 @@ async function handleApi(req,res,url) {
   }
   if(url.pathname==='/api/content') {
     if(req.method!=='GET')return json(res,405,{error:'Method not allowed.'});
-    const content=await readCatalog();return json(res,200,{projects:(content.projects||[]).filter(item=>item.status!=='draft'),articles:(content.articles||[]).filter(item=>item.status!=='draft'),workMeta:content.workMeta||{}});
+    const content=await readCatalog();return json(res,200,{projects:(content.projects||[]).filter(item=>item.status!=='draft'),articles:(content.articles||[]).filter(item=>item.status!=='draft'),services:content.services||[],workMeta:content.workMeta||{}});
   }
   if(url.pathname==='/api/admin/content') {
     if(!requireAdmin(req,res))return;
     if(req.method==='GET')return json(res,200,await readCatalog());
     if(req.method!=='PUT')return json(res,405,{error:'Method not allowed.'});
     const content=await bodyJson(req);
-    if(!Array.isArray(content.articles)||!Array.isArray(content.projects))return json(res,400,{error:'Content must include blog and work records.'});
+    if(!Array.isArray(content.articles)||!Array.isArray(content.projects)||!Array.isArray(content.services))return json(res,400,{error:'Content must include blog, work, and service records.'});
     for(const article of content.articles)if(typeof article.body==='string')article.body=cleanArticleHtml(article.body);
     await writeFile(catalogPath,`${JSON.stringify(content,null,2)}\n`);
     return json(res,200,{ok:true,content});

@@ -7,6 +7,7 @@ module.exports = async function handler(req, res) {
     return json(res, 200, {
       projects: (content.projects || []).filter(item => item.status !== 'draft'),
       articles: (content.articles || []).filter(item => item.status !== 'draft'),
+      services: content.services || [],
       workMeta: content.workMeta || {}
     });
   } catch (error) { return json(res, error.status || 500, { error: 'Published content is temporarily unavailable.' }); }

@@ -6,11 +6,21 @@ function toggleTheme(){
   if(next==='dark'){html.removeAttribute('data-theme');}
   else{html.setAttribute('data-theme','light');}
   localStorage.setItem('automora-theme',next);
+  syncThemeToggle();
+}
+function syncThemeToggle(){
+  const isLight=document.documentElement.getAttribute('data-theme')==='light';
+  const button=document.getElementById('themeToggle');
+  if(!button)return;
+  button.setAttribute('aria-pressed',String(isLight));
+  button.setAttribute('aria-label',isLight?'Switch to dark mode':'Switch to light mode');
+  button.title=isLight?'Switch to dark mode':'Switch to light mode';
 }
 // Restore saved theme
 (function(){
   const saved=localStorage.getItem('automora-theme');
   if(saved==='light')document.documentElement.setAttribute('data-theme','light');
+  syncThemeToggle();
 })();
 
 /* ── CURSOR ── */
@@ -118,6 +128,7 @@ function renderContentSections(){
     grid.innerHTML=projects.map((project,index)=>projectCardMarkup(project,index,section)).join('');
   });
   renderBlogCards();
+  initWorkCarousel();
 }
 function servicePath(match){
   return `/services/${match.group.slug}${match.isGroup?'':`/${match.item.slug}`}`;
@@ -496,9 +507,55 @@ function toggleFaq(id){
 function wfilt(btn,cat){
   document.querySelectorAll('.wfb').forEach(b=>b.classList.remove('on'));
   btn.classList.add('on');
-  document.querySelectorAll('#pg .bc').forEach(c=>{
+  document.querySelectorAll('#pg .bc:not([data-loop-clone])').forEach(c=>{
     c.style.display=(cat==='all'||c.dataset.cat===cat)?'':'none';
   });
+  initWorkCarousel();
+}
+
+function initWorkCarousel(){
+  const grid=document.getElementById('pg');
+  if(!grid)return;
+  grid.querySelectorAll('[data-loop-clone]').forEach(card=>card.remove());
+  const originals=Array.from(grid.querySelectorAll('.bc:not([data-loop-clone])'));
+  const visible=originals.filter(card=>getComputedStyle(card).display!=='none');
+  const prev=document.querySelector('.work-carousel-prev'),next=document.querySelector('.work-carousel-next');
+  if(!visible.length){if(prev)prev.disabled=true;if(next)next.disabled=true;return;}
+  if(!grid.dataset.controlsBound){
+    grid.dataset.controlsBound='true';
+    grid.addEventListener('scroll',()=>{
+      updateWorkCarouselControls();
+    },{passive:true});
+  }
+  requestAnimationFrame(()=>{
+    const first=visible[0];
+    if(first)grid.scrollLeft=first.offsetLeft-(grid.clientWidth-first.offsetWidth)/2;
+    updateWorkCarouselControls();
+  });
+}
+
+function updateWorkCarouselControls(){
+  const grid=document.getElementById('pg');
+  if(!grid)return;
+  const cards=Array.from(grid.querySelectorAll('.bc:not([data-loop-clone])')).filter(card=>getComputedStyle(card).display!=='none');
+  const prev=document.querySelector('.work-carousel-prev'),next=document.querySelector('.work-carousel-next');
+  if(!cards.length){if(prev)prev.disabled=true;if(next)next.disabled=true;return;}
+  const center=grid.getBoundingClientRect().left+grid.clientWidth/2;
+  const current=cards.reduce((best,card)=>Math.abs(card.getBoundingClientRect().left+card.offsetWidth/2-center)<Math.abs(best.getBoundingClientRect().left+best.offsetWidth/2-center)?card:best,cards[0]);
+  const index=cards.indexOf(current);
+  if(prev)prev.disabled=index<=0;
+  if(next)next.disabled=index>=cards.length-1;
+}
+
+function scrollWorkCarousel(direction){
+  const grid=document.getElementById('pg');
+  if(!grid)return;
+  const cards=Array.from(grid.querySelectorAll('.bc:not([data-loop-clone])')).filter(card=>getComputedStyle(card).display!=='none');
+  if(cards.length<2)return;
+  const center=grid.getBoundingClientRect().left+grid.clientWidth/2;
+  const current=cards.reduce((best,card)=>Math.abs(card.getBoundingClientRect().left+card.offsetWidth/2-center)<Math.abs(best.getBoundingClientRect().left+best.offsetWidth/2-center)?card:best,cards[0]);
+  const target=cards[Math.max(0,Math.min(cards.length-1,cards.indexOf(current)+Math.sign(direction)))];
+  if(target)grid.scrollTo({left:target.offsetLeft-(grid.clientWidth-target.offsetWidth)/2,behavior:'smooth'});
 }
 
 /* ── LIVE PREVIEW MODAL (Combo A+B) ── */

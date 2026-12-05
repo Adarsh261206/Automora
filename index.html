@@ -46,7 +46,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 
 <!-- Fonts with display=swap for performance -->
-<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@300;400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@300;400;500&display=swap" rel="stylesheet">
 
 <!-- Structured Data - Connected entity graph (single source of truth) -->
 <script type="application/ld+json">
@@ -146,6 +146,7 @@
 
 <link rel="stylesheet" href="assets/css/site.css">
 <link rel="stylesheet" href="assets/css/admin.css?v=20261202-5">
+<link rel="stylesheet" href="assets/css/redesign.css?v=20261205-1">
 </head>
 <body>
 
@@ -173,7 +174,7 @@
     </div>
   </div>
   <div class="nav-right">
-    <button class="theme-toggle" id="themeToggle" onclick="toggleTheme()" title="Toggle theme" aria-label="Toggle theme">
+    <button class="theme-toggle" id="themeToggle" onclick="toggleTheme()" title="Switch to light mode" aria-label="Switch to light mode" aria-pressed="false">
       <span class="theme-icon-dark">☽</span>
       <span class="theme-icon-light">☀</span>
     </button>
@@ -826,8 +827,12 @@
     <button class="wfb" onclick="wfilt(this,'seo')">SEO</button>
     <button class="wfb" onclick="wfilt(this,'ecomm')">E-Commerce</button>
   </div>
-  <div id="pg" class="full-bento" data-project-grid="work" style="padding-top:20px;">
-    <!-- Project cards are rendered from the shared content catalog. -->
+  <div class="work-carousel" aria-label="Selected projects">
+    <button class="work-carousel-arrow work-carousel-prev" type="button" aria-label="Previous project" onclick="scrollWorkCarousel(-1)">←</button>
+    <div id="pg" class="full-bento" data-project-grid="work" role="region" aria-label="Scrollable project gallery" tabindex="0" style="padding-top:20px;">
+      <!-- Project cards are rendered from the shared content catalog. -->
+    </div>
+    <button class="work-carousel-arrow work-carousel-next" type="button" aria-label="Next project" onclick="scrollWorkCarousel(1)">→</button>
   </div>
 </div><!-- /work -->
 

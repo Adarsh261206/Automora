@@ -82,12 +82,12 @@ const twitterUrlMeta=document.querySelector('meta[name="twitter:url"]');
 const defaultTwitterUrl=twitterUrlMeta.content;
 const pagePaths={home:'/',services:'/services',work:'/work',about:'/about',contact:'/contact',blog:'/blog',careers:'/careers'};
 const pageMetadata={
-  home:{title:defaultDocumentTitle,description:defaultMetaDescription},
-  services:{title:'Our Integrated Digital Solutions & Intelligent Technologies | Automora Tech Solutions',description:'Explore custom software, website development, AI automation, SEO, and digital marketing services from Automora Tech Solutions.'},
-  work:{title:'Our Work | Automora Tech Solutions',description:'Explore selected websites and digital projects designed and developed by Automora Tech Solutions.'},
-  about:{title:'About Automora Tech Solutions',description:'Meet the team behind Automora Tech Solutions and learn how we help businesses build better digital experiences.'},
-  contact:{title:'Contact Automora Tech Solutions',description:'Tell Automora Tech Solutions about your project and get in touch with our team.'},
-  blog:{title:'Insights & Guides | Automora Tech Solutions',description:'Read practical guides on websites, AI automation, and digital growth for ambitious businesses.'},
+  home:{title:'AI Automation & Integration Services in Mumbai | Automora Tech Solutions',description:'Automora Tech Solutions delivers AI automation and integration services in Mumbai, helping businesses streamline workflows and improve operational efficiency.'},
+  services:{title:'E-Commerce Website Development Company in Mumbai, Thane | Automora Tech Solutions',description:'Get custom e-commerce website development in Mumbai and Thane with responsive designs, secure online stores, seamless shopping experiences and scalable solutions.'},
+  work:{title:'Client Portfolio, Web Development & Digital Solutions | Automora Tech Solutions',description:'Automora Tech Solutions brings together SEO, digital marketing, Google Ads, social media advertising and brand campaigns to expand audience reach and generate business opportunities.'},
+  about:{title:'About Automora Tech Solution | Best Cyber Security Companies in Mumbai, Thane',description:'Automora Tech Solutions offers advanced technology and cyber security solutions in Mumbai and Thane, helping businesses secure their systems and manage digital operations.'},
+  contact:{title:'Best Custom Software Development Company in Thane | Automora Tech Solution',description:'Automora Tech Solutions specialises in tailored software development in Thane, helping businesses optimise workflows through scalable applications and customised digital solutions.'},
+  blog:{title:'Best ERP/ CRM Integration Services in Mumbai | Automora Tech Solutions.',description:'Automora Tech Solutions provides ERP and CRM integration services in Mumbai, helping businesses connect software systems, simplify operations and manage customer data efficiently.'},
   careers:{title:'Careers | Automora Tech Solutions',description:'Explore opportunities to work with Automora Tech Solutions.'}
 };
 let activeServiceSlug=null;

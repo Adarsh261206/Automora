@@ -78,9 +78,51 @@ function activatePage(html, pageId) {
   return html;
 }
 
+const orgId = `${baseUrl}/#organization`, siteId = `${baseUrl}/#website`;
+const pageSeo = {
+  '/': ['AI Automation & Integration Services in Mumbai | Automora Tech Solutions', 'Automora Tech Solutions delivers AI automation and integration services in Mumbai, helping businesses streamline workflows and improve operational efficiency.'],
+  '/services': ['E-Commerce Website Development Company in Mumbai, Thane | Automora Tech Solutions', 'Get custom e-commerce website development in Mumbai and Thane with responsive designs, secure online stores, seamless shopping experiences and scalable solutions.'],
+  '/blog': ['Best ERP/ CRM Integration Services in Mumbai | Automora Tech Solutions.', 'Automora Tech Solutions provides ERP and CRM integration services in Mumbai, helping businesses connect software systems, simplify operations and manage customer data efficiently.'],
+  '/work': ['Client Portfolio, Web Development & Digital Solutions | Automora Tech Solutions.', 'Automora Tech Solutions brings together SEO, digital marketing, Google Ads, social media advertising and brand campaigns to expand audience reach and generate business opportunities.'],
+  '/about': ['About Automora Tech Solution | Best Cyber Security Companies in Mumbai, Thane', 'Automora Tech Solutions offers advanced technology and cyber security solutions in Mumbai and Thane, helping businesses secure their systems and manage digital operations.'],
+  '/contact': ['Best Custom Software Development Company in Thane | Automora Tech Solution', 'Automora Tech Solutions specialises in tailored software development in Thane, helping businesses optimise workflows through scalable applications and customised digital solutions.']
+};
+function routeSchema(route) {
+  const [name, description] = pageSeo[route];
+  const graph = [
+    { '@type': 'Organization', '@id': orgId, name: 'Automora Tech Solutions LLP', url: `${baseUrl}/`, description: 'Automora Tech Solutions LLP provides website development, software development, digital marketing, AI chatbot development and business automation solutions.', email: 'automoratechsolutionsllp@gmail.com', telephone: '+91 98198 10460', address: { '@type': 'PostalAddress', addressLocality: 'Mumbai', addressRegion: 'Maharashtra', addressCountry: 'IN' }, founder: [{ '@type': 'Person', name: 'Adarsh Sharma' }, { '@type': 'Person', name: 'Saurav Singh' }] },
+    { '@type': 'WebSite', '@id': siteId, url: `${baseUrl}/`, name: 'Automora Tech Solutions', publisher: { '@id': orgId }, inLanguage: 'en-IN' }
+  ];
+  const breadcrumb = id => ({ '@type': 'BreadcrumbList', '@id': `${baseUrl}${route}#breadcrumb`, itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Home', item: `${baseUrl}/` }, { '@type': 'ListItem', position: 2, name: route === '/about' ? 'About Us' : route.slice(1)[0].toUpperCase() + route.slice(2), item: `${baseUrl}${route}` }] });
+  const common = { '@id': `${baseUrl}${route}#webpage`, url: `${baseUrl}${route}`, name, description, isPartOf: { '@id': siteId }, inLanguage: 'en-IN' };
+  if (route === '/') graph.push({ '@type': 'WebPage', ...common, about: { '@id': orgId }, mainEntity: { '@id': orgId } });
+  if (route === '/services') {
+    graph.push({ '@type': 'CollectionPage', ...common, name: 'Services | Automora Tech Solutions', publisher: { '@id': orgId }, mainEntity: { '@id': `${baseUrl}/services#service-list` }, breadcrumb: { '@id': `${baseUrl}/services#breadcrumb` } });
+    const names = ['Website Development', 'Software Development', 'Digital Marketing', 'AI and Business Automation'];
+    graph.push({ '@type': 'ItemList', '@id': `${baseUrl}/services#service-list`, name: 'Services Offered by Automora Tech Solutions', itemListOrder: 'https://schema.org/ItemListUnordered', numberOfItems: 4, itemListElement: names.map((n, i) => ({ '@type': 'ListItem', position: i + 1, item: { '@id': `${baseUrl}/services#${['website-development','software-development','digital-marketing','ai-automation'][i]}` } })) });
+    names.forEach((n, i) => graph.push({ '@type': 'Service', '@id': `${baseUrl}/services#${['website-development','software-development','digital-marketing','ai-automation'][i]}`, name: n, provider: { '@id': orgId }, serviceType: n, areaServed: { '@type': 'Country', name: 'India' } }));
+    graph.push(breadcrumb());
+  }
+  if (route === '/blog') { graph.push({ '@type': 'Blog', '@id': `${baseUrl}/blog#blog`, name: 'Blogs Automora', url: `${baseUrl}/blog`, description: 'Actionable ideas and insights on software, web development, AI automation and digital growth for businesses.', publisher: { '@id': orgId }, inLanguage: 'en-IN' }); graph.push({ '@type': 'CollectionPage', ...common, name: 'Blogs | Automora Tech Solutions', about: { '@id': `${baseUrl}/blog#blog` }, mainEntity: { '@id': `${baseUrl}/blog#blog` }, breadcrumb: { '@id': `${baseUrl}/blog#breadcrumb` } }); graph.push(breadcrumb()); }
+  if (route === '/work') { graph.push({ '@type': 'CollectionPage', ...common, name: 'Our Work | Automora Tech Solutions', about: { '@id': orgId }, breadcrumb: { '@id': `${baseUrl}/work#breadcrumb` } }); graph.push(breadcrumb()); }
+  if (route === '/about') { graph.push({ '@type': 'AboutPage', ...common, name: 'About Us | Automora Tech Solutions', about: { '@id': orgId }, mainEntity: { '@id': orgId }, breadcrumb: { '@id': `${baseUrl}/about#breadcrumb` } }, { '@type': 'Person', '@id': `${baseUrl}/about#adarsh-sharma`, name: 'Adarsh Sharma', jobTitle: 'Co-Founder', worksFor: { '@id': orgId }, description: 'Co-Founder of Automora Tech Solutions LLP, leading AI automation, web development and system integrations.' }, { '@type': 'Person', '@id': `${baseUrl}/about#saurav-singh`, name: 'Saurav Singh', jobTitle: 'Co-Founder', worksFor: { '@id': orgId }, description: 'Co-Founder of Automora Tech Solutions LLP, specializing in creative direction, digital experiences and growth strategy.' }); graph[0].founder = [{ '@id': `${baseUrl}/about#adarsh-sharma` }, { '@id': `${baseUrl}/about#saurav-singh` }]; graph.push(breadcrumb()); }
+  if (route === '/contact') { graph[0].contactPoint = { '@type': 'ContactPoint', '@id': `${baseUrl}/contact#contactpoint`, contactType: 'business enquiries', email: 'automoratechsolutionsllp@gmail.com', telephone: '+91 98198 10460', hoursAvailable: { '@type': 'OpeningHoursSpecification', dayOfWeek: ['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'].map(day => `https://schema.org/${day}`), opens: '10:00', closes: '19:00' } }; graph.push({ '@type': 'ContactPage', ...common, name: 'Contact Automora Tech Solutions | Business Enquiries', about: { '@id': orgId }, mainEntity: { '@id': orgId }, breadcrumb: { '@id': `${baseUrl}/contact#breadcrumb` } }); graph.push(breadcrumb()); }
+  return { '@context': 'https://schema.org', '@graph': graph };
+}
+
+for (const [route, [title, description]] of Object.entries(pageSeo)) {
+  const pageId = ({ '/': 'home', '/services': 'services', '/blog': 'blog', '/work': 'work', '/about': 'about', '/contact': 'contact' })[route];
+  let html = setHead(sourceHtml, title, description, route);
+  html = html.replace(/<script type="application\/ld\+json">[\s\S]*?<\/script>/i, `<script type="application/ld+json">${JSON.stringify(routeSchema(route)).replace(/</g, '\\u003c')}</script>`);
+  html = activatePage(html, pageId);
+  if (route === '/') await writeFile(path.join(output, 'index.html'), html);
+  else { const destination = path.join(output, route.slice(1)); await mkdir(destination, { recursive: true }); await writeFile(path.join(destination, 'index.html'), html); }
+}
+
 const workMeta = content.workMeta || {};
 const workSeo = workMeta.seo || {};
-let workHtml = setHead(sourceHtml, workSeo.metaTitle || 'Our Work | Automora Tech Solutions', workSeo.metaDescription || 'Explore selected websites and digital projects designed and developed by Automora Tech Solutions.', '/work', workSeo);
+let workHtml = setHead(sourceHtml, pageSeo['/work'][0], pageSeo['/work'][1], '/work', workSeo);
+workHtml = workHtml.replace(/<script type="application\/ld\+json">[\s\S]*?<\/script>/i, `<script type="application/ld+json">${JSON.stringify(routeSchema('/work')).replace(/</g, '\\u003c')}</script>`);
 const workItems = (content.projects || []).filter(project => project.status !== 'draft');
 if (workItems.length) {
   const schema = { '@context': 'https://schema.org', '@type': 'ItemList', name: workSeo.metaTitle || 'Selected Work | Automora Tech Solutions', itemListElement: workItems.map((project, index) => ({ '@type': 'ListItem', position: index + 1, item: { '@type': 'CreativeWork', name: project.seo?.metaTitle || project.title, description: project.seo?.metaDescription || project.categoryLabel || project.title, url: project.url, image: project.seo?.ogImage || project.image, keywords: project.seo?.metaTags || undefined } })) };

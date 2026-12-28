@@ -45,7 +45,7 @@
 
   <!-- Services Page -->
   <url>
-    <loc>https://www.automoratechsolutions.com/#services</loc>
+    <loc>https://www.automoratechsolutions.com/services</loc>
     <lastmod>2025-05-02</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
@@ -53,7 +53,7 @@
 
   <!-- Work/Portfolio Page -->
   <url>
-    <loc>https://www.automoratechsolutions.com/#work</loc>
+    <loc>https://www.automoratechsolutions.com/work</loc>
     <lastmod>2025-05-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
@@ -61,7 +61,7 @@
 
   <!-- About Page -->
   <url>
-    <loc>https://www.automoratechsolutions.com/#about</loc>
+    <loc>https://www.automoratechsolutions.com/about</loc>
     <lastmod>2025-05-02</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
@@ -69,10 +69,40 @@
 
   <!-- Contact Page -->
   <url>
-    <loc>https://www.automoratechsolutions.com/#contact</loc>
+    <loc>https://www.automoratechsolutions.com/contact</loc>
     <lastmod>2025-05-02</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
 
+
+  <!-- Service, blog, and careers pages -->
+  <url><loc>https://www.automoratechsolutions.com/services/website-development</loc><lastmod>2026-12-01</lastmod><changefreq>monthly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://www.automoratechsolutions.com/services/software-development</loc><lastmod>2026-12-01</lastmod><changefreq>monthly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://www.automoratechsolutions.com/services/digital-marketing</loc><lastmod>2026-12-01</lastmod><changefreq>monthly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://www.automoratechsolutions.com/services/ai-business-automation</loc><lastmod>2026-12-01</lastmod><changefreq>monthly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://www.automoratechsolutions.com/services/website-development/business-corporate-website</loc><lastmod>2026-12-01</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://www.automoratechsolutions.com/services/website-development/ecommerce-website</loc><lastmod>2026-12-01</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://www.automoratechsolutions.com/services/website-development/custom-website-design</loc><lastmod>2026-12-01</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://www.automoratechsolutions.com/services/website-development/wordpress-website-development</loc><lastmod>2026-12-01</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://www.automoratechsolutions.com/services/website-development/website-redesign-maintenance</loc><lastmod>2026-12-01</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://www.automoratechsolutions.com/services/software-development/crm-software</loc><lastmod>2026-12-01</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://www.automoratechsolutions.com/services/software-development/erp-software</loc><lastmod>2026-12-01</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://www.automoratechsolutions.com/services/software-development/hrms-software</loc><lastmod>2026-12-01</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://www.automoratechsolutions.com/services/software-development/real-estate-management-software</loc><lastmod>2026-12-01</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://www.automoratechsolutions.com/services/software-development/custom-business-applications</loc><lastmod>2026-12-01</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://www.automoratechsolutions.com/services/digital-marketing/search-engine-optimization</loc><lastmod>2026-12-01</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://www.automoratechsolutions.com/services/digital-marketing/google-business-profile-optimization</loc><lastmod>2026-12-01</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://www.automoratechsolutions.com/services/digital-marketing/social-media-marketing</loc><lastmod>2026-12-01</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://www.automoratechsolutions.com/services/digital-marketing/facebook-instagram-ads</loc><lastmod>2026-12-01</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://www.automoratechsolutions.com/services/digital-marketing/google-ads-lead-generation</loc><lastmod>2026-12-01</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://www.automoratechsolutions.com/services/ai-business-automation/ai-chatbot-development</loc><lastmod>2026-12-01</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://www.automoratechsolutions.com/services/ai-business-automation/whatsapp-automation</loc><lastmod>2026-12-01</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://www.automoratechsolutions.com/services/ai-business-automation/ai-voice-calling-solutions</loc><lastmod>2026-12-01</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://www.automoratechsolutions.com/services/ai-business-automation/lead-capture-automation</loc><lastmod>2026-12-01</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://www.automoratechsolutions.com/blog/business-website-conversion</loc><lastmod>2026-12-01</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://www.automoratechsolutions.com/blog/where-to-start-with-ai-automation</loc><lastmod>2026-12-01</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://www.automoratechsolutions.com/blog/local-seo-checklist-small-business</loc><lastmod>2026-12-01</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://www.automoratechsolutions.com/blog</loc><lastmod>2026-12-01</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://www.automoratechsolutions.com/careers</loc><lastmod>2026-12-01</lastmod><changefreq>monthly</changefreq><priority>0.5</priority></url>
 </urlset>
